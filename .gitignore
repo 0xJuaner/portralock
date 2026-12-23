@@ -1,0 +1,8 @@
+.DS_Store
+.history/
+*.kicad_prl
+/eink-keychain.kicad_pro
+/KiCad/AI Generated corrections for testing/
+/KiCad/Production exports/
+/KiCad/production_v1/
+/Parts datasheets/

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "eink-keychain-local") (type "KiCad") (uri "${KIPRJMOD}/eink-keychain-local.pretty") (options "") (descr ""))
+)
