@@ -30,6 +30,8 @@
   input[type=range], input[type=checkbox] { accent-color: var(--accent); }
   #conn { display: flex; align-items: center; gap: 10px; }
   #status { color: var(--muted); font-size: 14px; }
+  #docsLink { color: var(--ink); font-size: 14px; text-decoration: none; border-bottom: 1px solid #555; }
+  #docsLink:hover { border-bottom-color: var(--ink); }
   #status.ok { color: var(--ok); } #status.err { color: var(--err); }
   .banner { margin: 16px 24px 0; padding: 10px 14px; border-radius: 6px; background: #3a1512; color: var(--err); }
   .banner.warn { background: #3a2c0c; color: #f3c969; }
@@ -72,8 +74,10 @@
 <header>
   <h1>PortraLock</h1>
   <div id="conn">
+    <a id="docsLink" href="https://github.com/0xJuaner/portralock#readme" target="_blank" rel="noopener">Docs &amp; build guide ↗</a>
+    <span class="sep"></span>
     <span id="status">Not connected</span>
-    <button id="btnConnect" class="primary">Connect keychain</button>
+    <button id="btnConnect" class="primary">Connect PortraLock</button>
   </div>
 </header>
 
@@ -81,7 +85,7 @@
   This browser can't talk to USB devices. Open this page in Chrome or Edge on a computer, or in Chrome on an Android phone (iPhone is not supported).
 </div>
 <div id="fsWarn" class="banner warn" hidden>
-  The keychain firmware has no storage partition, so your image will show but won't be saved if you unplug and replug it.
+  The PortraLock firmware has no storage partition, so your image will show but won't be saved if you unplug and replug it.
 </div>
 
 <nav>
@@ -184,7 +188,7 @@
     <h2>Screen preview · 200 × 200</h2>
     <canvas id="preview" width="200" height="200"></canvas>
     <div id="sendRow">
-      <button id="btnSend" class="primary" disabled>Send to keychain</button>
+      <button id="btnSend" class="primary" disabled>Send to PortraLock</button>
       <span id="sendMsg"></span>
     </div>
   </aside>
@@ -1906,7 +1910,7 @@ let inbox = [], waiters = [], lineBuf = "";
 function setStatus(text, cls = "") { const s = $("status"); s.textContent = text; s.className = cls; }
 function setSendMsg(text, cls = "") { const s = $("sendMsg"); s.textContent = text; s.className = cls; }
 function updateButtons() {
-  $("btnConnect").textContent = port ? "Disconnect" : "Connect keychain";
+  $("btnConnect").textContent = port ? "Disconnect" : "Connect PortraLock";
   $("btnSend").disabled = !port || busy;
 }
 
@@ -1963,7 +1967,7 @@ async function connect() {
   } catch (e) {
     if (e.name === "NotFoundError") { setStatus("Not connected"); return; }   // user closed the picker
     const msg = e.message === "timeout"
-      ? "That device didn't answer. Is the keychain firmware flashed?"
+      ? "That device didn't answer. Is the PortraLock firmware flashed?"
       : "Couldn't open the port: " + e.message;
     await disconnect();
     setStatus(msg, "err");
@@ -1977,7 +1981,7 @@ async function disconnect(lost = false) {
   try { if (p) await p.close(); } catch {}
   waiters.forEach((x) => clearTimeout(x.timer)); waiters = [];
   busy = false;
-  setStatus(lost ? "Keychain disconnected" : "Not connected", lost ? "err" : "");
+  setStatus(lost ? "PortraLock disconnected" : "Not connected", lost ? "err" : "");
   updateButtons();
 }
 
@@ -1993,9 +1997,9 @@ async function send() {
     setSendMsg("Refreshing screen…");
     const done = await waitForLine((l) => l.startsWith("OK") || l.startsWith("ERR"), 20000);
     if (done.startsWith("ERR")) throw new Error(done);
-    setSendMsg(done === "OK saved" ? "Done! Image saved on the keychain." : "Done! (Not saved: firmware has no storage.)", "ok");
+    setSendMsg(done === "OK saved" ? "Done! Image saved on your PortraLock." : "Done! (Not saved: firmware has no storage.)", "ok");
   } catch (e) {
-    setSendMsg(e.message === "timeout" ? "No answer from the keychain. Replug it and try again." : "Failed: " + e.message, "err");
+    setSendMsg(e.message === "timeout" ? "No answer from PortraLock. Replug it and try again." : "Failed: " + e.message, "err");
   } finally { busy = false; updateButtons(); }
 }
 
