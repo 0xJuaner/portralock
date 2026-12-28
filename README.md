@@ -120,9 +120,7 @@ Kits come already flashed. You only need this for a blank RP2040-Zero, or to upd
 
 ### Option A: drag and drop
 
-<!-- TODO: add the compiled .uf2 to the repo and link it in step 1 -->
-
-1. Download the `.uf2` firmware file (**coming soon**, use option B until then).
+1. Download [`Portralock_receiver.uf2`](https://github.com/0xJuaner/portralock/raw/main/Firmware/Portralock_receiver.uf2).
 2. Hold the **BOOT** button on the RP2040-Zero while you plug it in.
 3. A drive called `RPI-RP2` appears. Copy the `.uf2` file onto it.
 4. The drive disappears and the chip restarts with the new firmware.
