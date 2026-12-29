@@ -5,6 +5,7 @@ A small pixel e-ink artifact, made in the shape of a padlock. Wear it as a badge
 Display your words, art, pictures, QR codes, sigils and more, held without any power at all.
 
 **Load your art here: [0xjuaner.github.io/portralock](https://0xjuaner.github.io/portralock/)**
+**Sold out at CCC, thank you! 🖤** I'm planning about 20 more kits. [Message me](https://github.com/0xJuaner) if you'd like one.
 
 <img src="images/portralock.jpg" alt="Finished PortraLock with a yellow frame, showing a QR code" width="400">
 
@@ -14,6 +15,7 @@ Display your words, art, pictures, QR codes, sigils and more, held without any p
 - [Load your art](#load-your-art)
 - [Flash the firmware](#flash-the-firmware)
 - [Troubleshooting](#troubleshooting)
+- [Contact and feedback](#contact-and-feedback)
 - [Technical details](#technical-details)
 - [Make one from scratch](#make-one-from-scratch)
 - [License](#license)
@@ -152,6 +154,11 @@ Kits come already flashed. You only need this for a blank RP2040-Zero, or to upd
 | The web page can't connect | Close the Arduino Serial Monitor and any other tab that uses the keychain |
 | Image is gone after replugging | Send `PING`. If it says `fs=0`, flash again with a Flash Size that has a filesystem |
 | Image is upside down | Change `ROTATION` (0 to 3) at the top of the sketch and upload again |
+
+## Contact and feedback
+
+- **Problem with your kit?** [Open an issue](https://github.com/0xJuaner/portralock/issues)
+- **Built one?** I'd love to see it and hear what you think: [get in touch](https://github.com/0xJuaner)
 
 ## Technical details
 
