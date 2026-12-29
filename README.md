@@ -5,6 +5,7 @@ A small pixel e-ink artifact, made in the shape of a padlock. Wear it as a badge
 Display your words, art, pictures, QR codes, sigils and more, held without any power at all.
 
 **Load your art here: [0xjuaner.github.io/portralock](https://0xjuaner.github.io/portralock/)**
+
 **Sold out at CCC, thank you! 🖤** I'm planning about 20 more kits. [Message me](https://github.com/0xJuaner) if you'd like one.
 
 <img src="images/portralock.jpg" alt="Finished PortraLock with a yellow frame, showing a QR code" width="400">
