@@ -67,6 +67,7 @@ Only these eight pads are needed. The names are printed on the module:
 
 - **Left side**, with the keyring hole at the top: **8, 7, 6, 5, 3, 2** (skip 4)
 - **Right side:** **3V3** and **GND**
+- ⚠️ Leave the two bottom pads empty: 0 and 5V. These are the first pads on each side of the USB-C connector. Excessive solder there might prevent the board from fitting properly in the case.
 
 Take care with **8**. It sits in the corner, and its pad on the board points up towards the keyring hole instead of to the side.
 
